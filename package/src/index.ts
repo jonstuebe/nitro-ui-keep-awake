@@ -5,7 +5,7 @@
 //
 // Several tags can be active at once, and the screen stays awake while any is.
 // The state is per process, shared by every caller.
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { KeepAwake as NativeKeepAwake } from './KeepAwake.nitro'
 import type { KeepAwakeState as NativeKeepAwakeState } from './types/KeepAwakeState'
 
@@ -148,7 +148,9 @@ export function addKeepAwakeListener(listener: (state: KeepAwakeState) => void):
  * releases it under the hook.
  */
 export function useKeepAwake(tag: string = KeepAwakeDefaultTag, options: UseKeepAwakeOptions = {}): void {
-  const { onError } = options
+  // Kept in a ref, so a new `onError` each render doesn't release and re-activate the tag.
+  const onErrorRef = useRef(options.onError)
+  onErrorRef.current = options.onError
   useEffect(() => {
     let mounted = true
     let activated = false
@@ -161,6 +163,7 @@ export function useKeepAwake(tag: string = KeepAwakeDefaultTag, options: UseKeep
       (error: unknown) => {
         if (!mounted) return
         const failure = error instanceof KeepAwakeError ? error : new KeepAwakeError('UNKNOWN', String(error), tag)
+        const onError = onErrorRef.current
         if (onError) onError(failure)
         else warn(`[nitro-ui-keep-awake] ${failure.message}`)
       }
@@ -170,5 +173,5 @@ export function useKeepAwake(tag: string = KeepAwakeDefaultTag, options: UseKeep
       // Already released by a `deactivateKeepAwake` of the same tag, or never activated.
       if (activated) deactivateKeepAwake(tag).catch(() => {})
     }
-  }, [tag, onError])
+  }, [tag])
 }
