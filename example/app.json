@@ -1,0 +1,6 @@
+{
+  "name": "KeepAwakeExample",
+  "modules": [
+    "Modules/*"
+  ]
+}
