@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "KeepAwake": {
+      "android": {
+        "implementation": {
+          "className": "HybridKeepAwake"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridKeepAwake"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}
