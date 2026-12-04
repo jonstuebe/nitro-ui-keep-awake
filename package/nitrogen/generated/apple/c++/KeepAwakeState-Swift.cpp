@@ -5,25 +5,25 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <KeepAwake/private/KeepAwakeState-Swift.hpp>
-#include <KeepAwake/private/KeepAwake-Swift-Cxx-Umbrella.hpp>
+#include <NitroKeepAwake/private/KeepAwakeState-Swift.hpp>
+#include <NitroKeepAwake/private/NitroKeepAwake-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 
 namespace margelo::nitro {
 
-  ::KeepAwake::KeepAwakeState JSIConverter<::KeepAwake::KeepAwakeState>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroKeepAwake::KeepAwakeState JSIConverter<::NitroKeepAwake::KeepAwakeState>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return ::KeepAwake::KeepAwakeState::init_cxx(JSIConverter<swift::Array<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "tags"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "activated"))));
+    return ::NitroKeepAwake::KeepAwakeState::init_cxx(JSIConverter<swift::Array<swift::String>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "tags"))), JSIConverter<bool>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "activated"))));
   }
 
-  jsi::Value JSIConverter<::KeepAwake::KeepAwakeState>::toJSI(jsi::Runtime& runtime, const ::KeepAwake::KeepAwakeState& value) {
+  jsi::Value JSIConverter<::NitroKeepAwake::KeepAwakeState>::toJSI(jsi::Runtime& runtime, const ::NitroKeepAwake::KeepAwakeState& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "tags"), JSIConverter<swift::Array<swift::String>>::toJSI(runtime, value.getTags_cxx()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "activated"), JSIConverter<bool>::toJSI(runtime, value.getActivated_cxx()));
     return object;
   }
 
-  bool JSIConverter<::KeepAwake::KeepAwakeState>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroKeepAwake::KeepAwakeState>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

@@ -12,7 +12,7 @@ let hybridClass
 module.exports = {
   get KeepAwake() {
     if (hybridClass === undefined) {
-      hybridClass = NitroModules.getHybridClass('app.keepawake.KeepAwake')
+      hybridClass = NitroModules.getHybridClass('nitroui.keepawake.KeepAwake')
     }
     return hybridClass
   },

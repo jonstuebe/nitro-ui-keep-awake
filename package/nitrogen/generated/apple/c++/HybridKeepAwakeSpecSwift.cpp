@@ -5,12 +5,12 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <KeepAwake/private/HybridKeepAwakeSpecSwift.hpp>
+#include <NitroKeepAwake/private/HybridKeepAwakeSpecSwift.hpp>
 #include <NitroModules/SwiftConverter.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <optional>
 
-namespace margelo::nitro::app::keepawake {
+namespace margelo::nitro::nitroui::keepawake {
 
   std::string HybridKeepAwakeSpecSwift::toString() {
     return SwiftConverter<std::string, swift::String>::fromSwift(_swiftPart.toString());
@@ -40,8 +40,8 @@ namespace margelo::nitro::app::keepawake {
     return std::move(__result.value());
   }
 
-  Promise<::KeepAwake::KeepAwakeState> HybridKeepAwakeSpecSwift::getState() {
-    auto __result = withCxxResult<Promise<::KeepAwake::KeepAwakeState>>([&](void* __outResult) {
+  Promise<::NitroKeepAwake::KeepAwakeState> HybridKeepAwakeSpecSwift::getState() {
+    auto __result = withCxxResult<Promise<::NitroKeepAwake::KeepAwakeState>>([&](void* __outResult) {
       return _swiftPart.getState(__outResult);
     });
     if (__result.hasError()) [[unlikely]] {
@@ -50,9 +50,9 @@ namespace margelo::nitro::app::keepawake {
     return std::move(__result.value());
   }
 
-  ::KeepAwake::ListenerSubscription HybridKeepAwakeSpecSwift::addChangeListener(const Callback<void(const ::KeepAwake::KeepAwakeState&)>& listener) {
+  ::NitroKeepAwake::ListenerSubscription HybridKeepAwakeSpecSwift::addChangeListener(const Callback<void(const ::NitroKeepAwake::KeepAwakeState&)>& listener) {
     auto __result = ([&](const void* listener) {
-      return receiveSwiftResult<::KeepAwake::ListenerSubscription>([&](const void* __onResult) {
+      return receiveSwiftResult<::NitroKeepAwake::ListenerSubscription>([&](const void* __onResult) {
         return _swiftPart.addChangeListener(listener, __onResult);
       });
     })(std::addressof(listener));
@@ -64,12 +64,12 @@ namespace margelo::nitro::app::keepawake {
 
   // Constructor
 
-  ::KeepAwake::HybridKeepAwakeSpec_cxx HybridKeepAwakeSpecSwift::constructor() {
-    auto __result = ::KeepAwake::HybridKeepAwakeSpec_cxx::constructor();
+  ::NitroKeepAwake::HybridKeepAwakeSpec_cxx HybridKeepAwakeSpecSwift::constructor() {
+    auto __result = ::NitroKeepAwake::HybridKeepAwakeSpec_cxx::constructor();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
-    return ::KeepAwake::HybridKeepAwakeSpec_cxx::fromUnsafe(__result.value());
+    return ::NitroKeepAwake::HybridKeepAwakeSpec_cxx::fromUnsafe(__result.value());
   }
 
   const std::shared_ptr<const HybridClass>& HybridKeepAwakeSpecSwift::Class::get() {
@@ -83,4 +83,4 @@ namespace margelo::nitro::app::keepawake {
     return hybridClass;
   }
 
-} // namespace margelo::nitro::app::keepawake
+} // namespace margelo::nitro::nitroui::keepawake

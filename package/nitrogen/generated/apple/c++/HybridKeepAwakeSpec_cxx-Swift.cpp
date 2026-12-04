@@ -5,24 +5,24 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <KeepAwake/private/HybridKeepAwakeSpec_cxx-Swift.hpp>
-#include <KeepAwake/private/KeepAwake-Swift-Cxx-Umbrella.hpp>
-#include <KeepAwake/private/HybridKeepAwakeSpecSwift.hpp>
+#include <NitroKeepAwake/private/HybridKeepAwakeSpec_cxx-Swift.hpp>
+#include <NitroKeepAwake/private/NitroKeepAwake-Swift-Cxx-Umbrella.hpp>
+#include <NitroKeepAwake/private/HybridKeepAwakeSpecSwift.hpp>
 
 namespace margelo::nitro {
 
-  ::KeepAwake::HybridKeepAwakeSpec_cxx JSIConverter<::KeepAwake::HybridKeepAwakeSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
-    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::app::keepawake::HybridKeepAwakeSpecSwift>>::fromJSI(runtime, value);
-    return ::KeepAwake::HybridKeepAwakeSpec_cxx::fromUnsafe(margelo::nitro::app::keepawake::swift_bridge::get_std__shared_ptr_margelo__nitro__app__keepawake__HybridKeepAwakeSpec_(hybridSpec));
+  ::NitroKeepAwake::HybridKeepAwakeSpec_cxx JSIConverter<::NitroKeepAwake::HybridKeepAwakeSpec_cxx>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+    auto hybridSpec = JSIConverter<std::shared_ptr<margelo::nitro::nitroui::keepawake::HybridKeepAwakeSpecSwift>>::fromJSI(runtime, value);
+    return ::NitroKeepAwake::HybridKeepAwakeSpec_cxx::fromUnsafe(margelo::nitro::nitroui::keepawake::swift_bridge::get_std__shared_ptr_margelo__nitro__nitroui__keepawake__HybridKeepAwakeSpec_(hybridSpec));
   }
 
-  jsi::Value JSIConverter<::KeepAwake::HybridKeepAwakeSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::KeepAwake::HybridKeepAwakeSpec_cxx& value) {
-    auto hybridSpec = ::KeepAwake::HybridKeepAwakeSpec_cxx::getCxxPart(value);
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::keepawake::HybridKeepAwakeSpecSwift>>::toJSI(runtime, hybridSpec);
+  jsi::Value JSIConverter<::NitroKeepAwake::HybridKeepAwakeSpec_cxx>::toJSI(jsi::Runtime& runtime, const ::NitroKeepAwake::HybridKeepAwakeSpec_cxx& value) {
+    auto hybridSpec = ::NitroKeepAwake::HybridKeepAwakeSpec_cxx::getCxxPart(value);
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::keepawake::HybridKeepAwakeSpecSwift>>::toJSI(runtime, hybridSpec);
   }
 
-  bool JSIConverter<::KeepAwake::HybridKeepAwakeSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
-    return JSIConverter<std::shared_ptr<margelo::nitro::app::keepawake::HybridKeepAwakeSpecSwift>>::canConvert(runtime, value);
+  bool JSIConverter<::NitroKeepAwake::HybridKeepAwakeSpec_cxx>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+    return JSIConverter<std::shared_ptr<margelo::nitro::nitroui::keepawake::HybridKeepAwakeSpecSwift>>::canConvert(runtime, value);
   }
 
 } // namespace margelo::nitro

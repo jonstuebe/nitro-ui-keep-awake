@@ -55,7 +55,7 @@ final class HybridKeepAwake: HybridKeepAwakeSpec {
   }
 
   func getState() throws -> any Promise<KeepAwakeState> {
-    let promise = Promise___KeepAwake__KeepAwakeState.pending()
+    let promise = Promise___NitroKeepAwake__KeepAwakeState.pending()
     DispatchQueue.main.async { [self] in promise.resolve(result: state()) }
     return promise
   }

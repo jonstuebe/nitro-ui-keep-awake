@@ -5,20 +5,20 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <KeepAwake/private/JCallback_void_KeepAwakeState.hpp>
+#include <NitroKeepAwake/private/JCallback_void_KeepAwakeState.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <KeepAwake/private/JKeepAwakeState.hpp>
+#include <NitroKeepAwake/private/JKeepAwakeState.hpp>
 
-namespace margelo::nitro::app::keepawake {
+namespace margelo::nitro::nitroui::keepawake {
 
   jni::local_ref<JCallback_void_KeepAwakeState::JFunction_cxx> JCallback_void_KeepAwakeState::JFunction_cxx::create(jni::alias_ref<JCallback<JavaPart>> callback) {
     return newInstance(callback);
   }
 
-  JNIRetainedValue<void>::Type JCallback_void_KeepAwakeState::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::app::keepawake::JKeepAwakeState>>::Type state) const {
+  JNIRetainedValue<void>::Type JCallback_void_KeepAwakeState::JFunction_cxx::invoke(JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::keepawake::JKeepAwakeState>>::Type state) const {
     static const auto __method = javaClassStatic()->getMethod<void(jni::alias_ref<JKeepAwakeState>)>("call");
-    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::app::keepawake::JKeepAwakeState>>::borrow(state));
+    __method(self(), JNIRetainedValue<jni::local_ref<margelo::nitro::nitroui::keepawake::JKeepAwakeState>>::borrow(state));
   }
 
   jni::local_ref<JCallback_void_KeepAwakeState::JavaPart> JCallback_void_KeepAwakeState::create(CallbackType callback) {
@@ -52,4 +52,4 @@ namespace margelo::nitro::app::keepawake {
 
   JCallback_void_KeepAwakeState::JCallback_void_KeepAwakeState(CallbackType callback) : HybridBase(std::move(callback)) {}
 
-} // namespace margelo::nitro::app::keepawake
+} // namespace margelo::nitro::nitroui::keepawake

@@ -5,19 +5,19 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <KeepAwake/private/JHybridKeepAwakeSpec.hpp>
+#include <NitroKeepAwake/private/JHybridKeepAwakeSpec.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
-#include <KeepAwake/private/JKeepAwakeState.hpp>
-#include <KeepAwake/private/JListenerSubscription.hpp>
+#include <NitroKeepAwake/private/JKeepAwakeState.hpp>
+#include <NitroKeepAwake/private/JListenerSubscription.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
-#include <KeepAwake/private/JCallback_void_KeepAwakeState.hpp>
+#include <NitroKeepAwake/private/JCallback_void_KeepAwakeState.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
 #include <memory>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 
-namespace margelo::nitro::app::keepawake {
+namespace margelo::nitro::nitroui::keepawake {
 
   JHybridKeepAwakeSpec::~JHybridKeepAwakeSpec() = default;
 
@@ -90,10 +90,10 @@ namespace margelo::nitro::app::keepawake {
     auto __result = __method(_javaPart, CxxPart::getClass());
     return __result;
   }
-  jni::local_ref<JListenerSubscription> JHybridKeepAwakeSpec::addChangeListener(const jni::local_ref<JCallback<margelo::nitro::app::keepawake::JCallback_void_KeepAwakeState::JavaPart>>& listener) {
-    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jni::alias_ref<JCallback<margelo::nitro::app::keepawake::JCallback_void_KeepAwakeState::JavaPart>> /* listener */)>("addChangeListener");
+  jni::local_ref<JListenerSubscription> JHybridKeepAwakeSpec::addChangeListener(const jni::local_ref<JCallback<margelo::nitro::nitroui::keepawake::JCallback_void_KeepAwakeState::JavaPart>>& listener) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jni::alias_ref<JCallback<margelo::nitro::nitroui::keepawake::JCallback_void_KeepAwakeState::JavaPart>> /* listener */)>("addChangeListener");
     auto __result = __method(_javaPart, CxxPart::getClass(), listener);
     return __result;
   }
 
-} // namespace margelo::nitro::app::keepawake
+} // namespace margelo::nitro::nitroui::keepawake

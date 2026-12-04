@@ -5,21 +5,21 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <KeepAwake/private/ListenerSubscription-Swift.hpp>
-#include <KeepAwake/private/KeepAwake-Swift-Cxx-Umbrella.hpp>
+#include <NitroKeepAwake/private/ListenerSubscription-Swift.hpp>
+#include <NitroKeepAwake/private/NitroKeepAwake-Swift-Cxx-Umbrella.hpp>
 #include <NitroModules/PropNameIDCache.hpp>
 #include <NitroModules/SwiftResult.hpp>
 #include <memory>
 
 namespace margelo::nitro {
 
-  ::KeepAwake::ListenerSubscription JSIConverter<::KeepAwake::ListenerSubscription>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  ::NitroKeepAwake::ListenerSubscription JSIConverter<::NitroKeepAwake::ListenerSubscription>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
     auto __remove = JSIConverter<Callback<void()>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "remove")));
-    return ::KeepAwake::ListenerSubscription::init_cxx(std::addressof(__remove));
+    return ::NitroKeepAwake::ListenerSubscription::init_cxx(std::addressof(__remove));
   }
 
-  jsi::Value JSIConverter<::KeepAwake::ListenerSubscription>::toJSI(jsi::Runtime& runtime, const ::KeepAwake::ListenerSubscription& value) {
+  jsi::Value JSIConverter<::NitroKeepAwake::ListenerSubscription>::toJSI(jsi::Runtime& runtime, const ::NitroKeepAwake::ListenerSubscription& value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "remove"), JSIConverter<Callback<void()>>::toJSI(runtime, makeCxxValue<Callback<void()>>([&](void* __outResult) {
       value.getRemove_cxx(__outResult);
@@ -27,7 +27,7 @@ namespace margelo::nitro {
     return object;
   }
 
-  bool JSIConverter<::KeepAwake::ListenerSubscription>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<::NitroKeepAwake::ListenerSubscription>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

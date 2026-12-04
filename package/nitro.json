@@ -1,18 +1,19 @@
 {
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "environment": "bare",
   "cxxNamespace": [
-    "app",
+    "nitroui",
     "keepawake"
   ],
   "apple": {
-    "moduleName": "KeepAwake"
+    "moduleName": "NitroKeepAwake"
   },
   "android": {
     "namespace": [
-      "app",
+      "nitroui",
       "keepawake"
     ],
-    "cxxLibName": "KeepAwake"
+    "cxxLibName": "NitroKeepAwake"
   },
   "ignorePaths": [
     "**/node_modules",

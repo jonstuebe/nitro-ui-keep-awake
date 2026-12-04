@@ -5,7 +5,7 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 
-#include <KeepAwake/private/JKeepAwakeState.hpp>
+#include <NitroKeepAwake/private/JKeepAwakeState.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/JNIConverter+Array.hpp>
@@ -17,19 +17,19 @@
 
 namespace margelo::nitro {
 
-  jni::local_ref<margelo::nitro::app::keepawake::JKeepAwakeState> JSIConverter<jni::local_ref<margelo::nitro::app::keepawake::JKeepAwakeState>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
+  jni::local_ref<margelo::nitro::nitroui::keepawake::JKeepAwakeState> JSIConverter<jni::local_ref<margelo::nitro::nitroui::keepawake::JKeepAwakeState>>::fromJSI(jsi::Runtime& runtime, const jsi::Value& value) {
     auto object = value.asObject(runtime);
-    return margelo::nitro::app::keepawake::JKeepAwakeState::create(JSIConverter<jni::local_ref<jni::JArrayClass<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "tags"))), JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "activated"))));
+    return margelo::nitro::nitroui::keepawake::JKeepAwakeState::create(JSIConverter<jni::local_ref<jni::JArrayClass<jni::JString>>>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "tags"))), JSIConverter<jboolean>::fromJSI(runtime, object.getProperty(runtime, PropNameIDCache::get(runtime, "activated"))));
   }
 
-  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::app::keepawake::JKeepAwakeState>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::app::keepawake::JKeepAwakeState> value) {
+  jsi::Value JSIConverter<jni::local_ref<margelo::nitro::nitroui::keepawake::JKeepAwakeState>>::toJSI(jsi::Runtime& runtime, jni::alias_ref<margelo::nitro::nitroui::keepawake::JKeepAwakeState> value) {
     jsi::Object object(runtime);
     object.setProperty(runtime, PropNameIDCache::get(runtime, "tags"), JSIConverter<jni::local_ref<jni::JArrayClass<jni::JString>>>::toJSI(runtime, value->getTags()));
     object.setProperty(runtime, PropNameIDCache::get(runtime, "activated"), JSIConverter<jboolean>::toJSI(runtime, value->getActivated()));
     return object;
   }
 
-  bool JSIConverter<jni::local_ref<margelo::nitro::app::keepawake::JKeepAwakeState>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
+  bool JSIConverter<jni::local_ref<margelo::nitro::nitroui::keepawake::JKeepAwakeState>>::canConvert(jsi::Runtime& runtime, const jsi::Value& value) {
     if (!value.isObject()) return false;
     auto object = value.getObject(runtime);
     if (!isPlainObject(runtime, object)) return false;

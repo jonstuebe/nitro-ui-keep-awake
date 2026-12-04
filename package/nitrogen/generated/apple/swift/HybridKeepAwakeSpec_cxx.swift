@@ -6,7 +6,7 @@
 ///
 internal import NitroModules
 internal import CxxStdlib
-internal import KeepAwakeAppleCxx
+internal import NitroKeepAwakeAppleCxx
 internal import NitroModulesAppleCxx
 
 /**
@@ -16,11 +16,11 @@ internal import NitroModulesAppleCxx
 @_expose(Cxx)
 public final class HybridKeepAwakeSpec_cxx {
   /**
-   * The Swift <> C++ bridge's namespace (`margelo::nitro::app::keepawake::swift_bridge`)
-   * from `KeepAwakeAppleCxx/KeepAwakeAppleCxx.h`.
+   * The Swift <> C++ bridge's namespace (`margelo::nitro::nitroui::keepawake::swift_bridge`)
+   * from `NitroKeepAwakeAppleCxx/NitroKeepAwakeAppleCxx.h`.
    * This contains specialized C++ templates, and C++ helper functions that can be accessed from Swift.
    */
-  public typealias bridge = margelo.nitro.app.keepawake.swift_bridge
+  public typealias bridge = margelo.nitro.nitroui.keepawake.swift_bridge
 
   /**
    * Holds the Swift implementation of `HybridKeepAwakeSpec`.
@@ -30,7 +30,7 @@ public final class HybridKeepAwakeSpec_cxx {
   /**
    * Holds a weak pointer to the C++ class that wraps the Swift class.
    */
-  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__app__keepawake__HybridKeepAwakeSpec_ = .init()
+  private var __cxxPart: bridge.std__weak_ptr_margelo__nitro__nitroui__keepawake__HybridKeepAwakeSpec_ = .init()
 
   /**
    * Create a new `HybridKeepAwakeSpec_cxx` that wraps the given `HybridKeepAwakeSpec`.
@@ -72,13 +72,13 @@ public final class HybridKeepAwakeSpec_cxx {
    * Gets (or creates) the C++ part of this Hybrid Object.
    * This handle keeps the original native object alive.
    */
-  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__app__keepawake__HybridKeepAwakeSpec_ {
+  public func getCxxPart() -> bridge.std__shared_ptr_margelo__nitro__nitroui__keepawake__HybridKeepAwakeSpec_ {
     let cached = __cxxPart.lock()
     if cached.use_count() > 0 {
       return cached
     }
-    let value = bridge.create_std__shared_ptr_margelo__nitro__app__keepawake__HybridKeepAwakeSpec_(self.toUnsafe())
-    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__app__keepawake__HybridKeepAwakeSpec_(value)
+    let value = bridge.create_std__shared_ptr_margelo__nitro__nitroui__keepawake__HybridKeepAwakeSpec_(self.toUnsafe())
+    __cxxPart = bridge.weakify_std__shared_ptr_margelo__nitro__nitroui__keepawake__HybridKeepAwakeSpec_(value)
     return value
   }
 
@@ -88,7 +88,7 @@ public final class HybridKeepAwakeSpec_cxx {
   // TODO: Remove this adapter and call the instance method directly once
   // https://github.com/swiftlang/swift/pull/92862 is merged and supported by our Swift toolchain.
   @_spi(NitroCxx)
-  public static func getCxxPart(_ value: borrowing HybridKeepAwakeSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__app__keepawake__HybridKeepAwakeSpec_ {
+  public static func getCxxPart(_ value: borrowing HybridKeepAwakeSpec_cxx) -> bridge.std__shared_ptr_margelo__nitro__nitroui__keepawake__HybridKeepAwakeSpec_ {
     return value.getCxxPart()
   }
 
@@ -133,7 +133,7 @@ public final class HybridKeepAwakeSpec_cxx {
   public final func activate(tag: String, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.activate(tag: tag)
-      __outResult.initializeMemory(as: margelo.nitro.app.keepawake.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.keepawake.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -143,7 +143,7 @@ public final class HybridKeepAwakeSpec_cxx {
   public final func deactivate(tag: String, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.deactivate(tag: tag)
-      __outResult.initializeMemory(as: margelo.nitro.app.keepawake.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.keepawake.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -153,7 +153,7 @@ public final class HybridKeepAwakeSpec_cxx {
   public final func getState(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try __implementation.getState()
-      __outResult.initializeMemory(as: margelo.nitro.app.keepawake.swift_bridge.Promise___KeepAwake__KeepAwakeState.self, repeating: value.toCpp(), count: 1)
+      __outResult.initializeMemory(as: margelo.nitro.nitroui.keepawake.swift_bridge.Promise___NitroKeepAwake__KeepAwakeState.self, repeating: value.toCpp(), count: 1)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
@@ -162,7 +162,7 @@ public final class HybridKeepAwakeSpec_cxx {
 
   public final func addChangeListener(listener: UnsafeRawPointer, __onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try __implementation.addChangeListener(listener: listener.load(as: margelo.nitro.app.keepawake.swift_bridge.Callback_void___KeepAwake__KeepAwakeState.self))
+      let value = try __implementation.addChangeListener(listener: listener.load(as: margelo.nitro.nitroui.keepawake.swift_bridge.Callback_void___NitroKeepAwake__KeepAwakeState.self))
       withUnsafePointer(to: value) { pointer in
         margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
       }
