@@ -14,7 +14,7 @@ import {
   type KeepAwakeState,
   useKeepAwake
 } from 'nitro-ui-keep-awake'
-import { ScrollView, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
+import { ScrollView, ScrollViewContent, TapGestureRecognizer, Text, useColorScheme, useSafeAreaInsets, View } from 'nitro-ui-renderer'
 
 const tagA = 'demo-a'
 const tagB = 'demo-b'
@@ -76,6 +76,7 @@ function KeepAwakeWhileMounted({ onError }: { onError: (error: KeepAwakeError) =
 
 function KeepAwakeDemo() {
   const insets = useSafeAreaInsets()
+  const colorScheme = useColorScheme()
   const [state, setState] = useState<KeepAwakeState | null>(null)
   const [changes, setChanges] = useState(0)
   const [available, setAvailable] = useState('Checking…')
@@ -113,8 +114,10 @@ function KeepAwakeDemo() {
   const has = (tag: string) => state?.tags.includes(tag) === true
 
   return (
-    <ScrollView layout={{ flex: 1 }}>
-      <View layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}>
+    <ScrollView layout={{ flex: 1 }} style={{ background: colorScheme === 'dark' ? 'black' : 'white' }}>
+      <ScrollViewContent
+        layout={{ paddingTop: insets.top + 12, paddingBottom: insets.bottom + 20, paddingHorizontal: 20, gap: 10 }}
+      >
         <Text fontSize={28} color={0x0a84ffff}>
           nitro-ui-keep-awake
         </Text>
@@ -168,7 +171,7 @@ function KeepAwakeDemo() {
           onPress={() => run(() => activateKeepAwakeAsync(''), 'Activated an empty tag?')}
         />
         <Line text={`Hand-activated tags stay until deactivated; ${hookTag} is released when its component unmounts.`} />
-      </View>
+      </ScrollViewContent>
     </ScrollView>
   )
 }
